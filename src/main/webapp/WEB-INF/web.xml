@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app version="6.0" xmlns="https://jakarta.ee/xml/ns/jakartaee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd">
+    <listener>
+        <description>ServletContextListener</description>
+        <listener-class>com.taskapp.tasks.app.listener.AppContextListener</listener-class>
+    </listener>
+    <filter>
+        <filter-name>authFilter</filter-name>
+        <filter-class>com.taskapp.tasks.app.filter.AuthFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>authFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+    <servlet>
+        <servlet-name>LoginServlet</servlet-name>
+        <servlet-class>com.taskapp.tasks.app.servlet.LoginServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>TasksServlet</servlet-name>
+        <servlet-class>com.taskapp.tasks.app.servlet.TasksServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>EditTaskServlet</servlet-name>
+        <servlet-class>com.taskapp.tasks.app.servlet.EditTaskServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>LogoutServlet</servlet-name>
+        <servlet-class>com.taskapp.tasks.app.servlet.LogoutServlet</servlet-class>
+    </servlet>
+    
+    <session-config>
+        <session-timeout>
+            30
+        </session-timeout>
+    </session-config>
+</web-app>
